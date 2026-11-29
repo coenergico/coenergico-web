@@ -14,7 +14,7 @@ Abra `sitio/index.html` con doble clic. Funciona sin internet, aunque las tipogr
 | Brochure: versión web y PDF liviano de 1,9 MB (el original pesa 29 MB) | Listo |
 | Documentos: repositorio con filtros; el área privada queda para la fase 2 | Listo; faltan los documentos |
 | Proyectos | **Contenido de MUESTRA**: reemplazar en `fuente/datos/proyectos.json` |
-| Lotes industriales | **Contenido de MUESTRA**: reemplazar en `fuente/datos/lotes.json` |
+| Lotes de material eléctrico (compraventa de remates, desmontes y excedentes) | **Contenido de MUESTRA**: reemplazar en `fuente/datos/lotes.json`. El formulario «Vender / comprar un lote» ya funciona |
 | Política de tratamiento de datos | Borrador: falta la revisión jurídica y la fecha de vigencia |
 
 También incluye SEO técnico: metadatos, Open Graph, datos estructurados schema.org (Organization y Product), `sitemap.xml`, `robots.txt` y `llms.txt` para buscadores con IA. Tiene modo oscuro automático, diseño responsivo y botón flotante de WhatsApp.

@@ -338,3 +338,11 @@ section.block { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .cert-list li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: .9rem 1rem; font-size: .95rem; }
 .cert-list .badge { justify-self: start; }
 @media (max-width: 480px) { .cert-list li { grid-template-columns: 1fr; gap: .4rem; } }
+
+.seg-l { display: flex; flex-wrap: wrap; gap: .3rem; }
+.chip-l { border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: .5rem .8rem; border-radius: 999px; font: 500 .86rem var(--f-body); cursor: pointer; }
+.chip-l[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cover-white { background: #fff; }
+.card .cover-white img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 1.2rem; }
+[hidden] { display: none !important; }
+.cert-list.steps li { grid-template-columns: 2rem 1fr; }

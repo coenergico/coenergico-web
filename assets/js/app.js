@@ -90,7 +90,7 @@
         it.hidden = !(okCat && okQ); if (!it.hidden) shown++;
       });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-val") === current); });
-      if (info) info.textContent = shown === 0 ? "No encontramos productos con ese criterio. Pruebe otra palabra o escríbanos: lo conseguimos." : shown + (shown === 1 ? opts.one : opts.many);
+      if (info) info.textContent = shown === 0 ? "No hay resultados con ese criterio. Pruebe otra palabra o escríbanos." : shown + (shown === 1 ? opts.one : opts.many);
       try { sessionStorage.setItem(opts.key, current); } catch (e) {}
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { current = b.getAttribute("data-val"); apply(); }); });
@@ -100,6 +100,7 @@
     apply();
   }
   setupFilter({ items: ".pcard[data-cats]", search: "q", buttons: ".chip[data-val]", info: "result-info", attr: "data-cats", one: " producto", many: " productos", key: "coe-cat" });
+  setupFilter({ items: ".lote[data-f]", search: "qlote", buttons: ".chip-l[data-val]", info: "lote-info", attr: "data-f", one: " lote", many: " lotes", key: "coe-lote" });
   setupFilter({ items: "tr[data-cat]", search: "qdoc", buttons: ".seg button[data-val]", info: "doc-info", attr: "data-cat", one: " documento", many: " documentos", key: "coe-doc" });
 
   /* ---------- página de cotización ---------- */
@@ -142,8 +143,8 @@
       });
       if (!ok) return;
       var d = new FormData(form), kind = form.getAttribute("data-kind");
-      var lines = [kind === "cotizacion" ? "SOLICITUD DE COTIZACIÓN — sitio web CoenergiCo" : "MENSAJE — sitio web CoenergiCo", ""];
-      [["nombre", "Nombre"], ["empresa", "Empresa"], ["nit", "NIT"], ["ciudad", "Ciudad"], ["correo", "Correo"], ["telefono", "Teléfono"], ["asunto", "Asunto"]].forEach(function (p) {
+      var lines = [kind === "cotizacion" ? "SOLICITUD DE COTIZACIÓN — sitio web CoenergiCo" : kind === "lote" ? "LOTE DE MATERIAL — sitio web CoenergiCo" : "MENSAJE — sitio web CoenergiCo", ""];
+      [["tipo", "Quiero"], ["nombre", "Nombre"], ["empresa", "Empresa"], ["nit", "NIT"], ["ciudad", "Ciudad"], ["correo", "Correo"], ["telefono", "Teléfono"], ["asunto", "Asunto"], ["material", "Material"], ["cantidad_lote", "Cantidad"], ["estado_lote", "Estado del material"]].forEach(function (p) {
         var v = (d.get(p[0]) || "").toString().trim(); if (v) lines.push(p[1] + ": " + v);
       });
       if (kind === "cotizacion") {
@@ -156,7 +157,7 @@
       if (msg) lines.push("", "Comentarios:", msg);
       var text = lines.join("\n");
       var to = form.getAttribute("data-to") || CFG.ventas;
-      var subject = kind === "cotizacion" ? "Solicitud de cotización — " + (d.get("empresa") || d.get("nombre")) : "Contacto web — " + (d.get("asunto") || d.get("nombre"));
+      var subject = kind === "lote" ? "Lote de material — " + (d.get("tipo") || "") + " — " + (d.get("material") || "") : kind === "cotizacion" ? "Solicitud de cotización — " + (d.get("empresa") || d.get("nombre")) : "Contacto web — " + (d.get("asunto") || d.get("nombre"));
       out.hidden = false;
       out.querySelector("pre").textContent = text;
       out.querySelector(".wa-send").href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(text);

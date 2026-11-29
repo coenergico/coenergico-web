@@ -5,7 +5,7 @@ Lee los datos de fuente/datos/*.json y escribe las páginas HTML en sitio/.
 Uso:  python fuente/build.py      (desde la carpeta del proyecto web)
 Para agregar o cambiar productos, proyectos, lotes o documentos, edite los JSON y vuelva a ejecutarlo.
 """
-import json, html, os, datetime
+import json, html, os, datetime, re
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -24,7 +24,7 @@ h = lambda s: html.escape(str(s), quote=True)
 TEL = E["telefonos"]
 
 NAV = [("index.html", "Inicio"), ("nosotros.html", "Nosotros"), ("productos.html", "Productos"), ("proyectos.html", "Proyectos"),
-       ("lotes.html", "Lotes industriales"), ("brochure.html", "Brochure"), ("documentos.html", "Documentos"), ("contacto.html", "Contacto")]
+       ("lotes.html", "Lotes"), ("brochure.html", "Brochure"), ("documentos.html", "Documentos"), ("contacto.html", "Contacto")]
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
@@ -84,7 +84,7 @@ def page(path, title, desc, body, active="", ld=None, preview=False):
       </div>
       <div><h4>Productos</h4><ul>{''.join(f'<li><a href="{r}productos.html#{c["id"]}">{h(c["nombre"])}</a></li>' for c in CATS if not c.get('vacia'))}</ul></div>
       <div><h4>Empresa</h4><ul>
-        <li><a href="{r}nosotros.html">Nosotros</a></li><li><a href="{r}proyectos.html">Proyectos</a></li><li><a href="{r}lotes.html">Lotes industriales</a></li>
+        <li><a href="{r}nosotros.html">Nosotros</a></li><li><a href="{r}proyectos.html">Proyectos</a></li><li><a href="{r}lotes.html">Compraventa de lotes</a></li>
         <li><a href="{r}brochure.html">Brochure</a></li><li><a href="{r}documentos.html">Documentos</a></li><li><a href="{r}privacidad.html">Tratamiento de datos</a></li></ul></div>
       <div><h4>Contacto</h4><ul>
         <li>{h(E['direccion'])}<br><span style="font-size:.82rem">{h(E['zona'])}</span></li>
@@ -162,8 +162,12 @@ def sample_banner(what):
 
 def form_block(kind, to, title, with_subject=False):
     sub = """<div class="field"><label for="asunto">Asunto</label><select id="asunto" name="asunto">
-<option>Información de productos</option><option>Proyectos</option><option>Lotes industriales</option><option>Proveedores y alianzas</option><option>PQRS</option><option>Trabaje con nosotros</option></select></div>""" if with_subject else ""
+<option>Información de productos</option><option>Proyectos</option><option>Compraventa de lotes de material</option><option>Proveedores y alianzas</option><option>PQRS</option><option>Trabaje con nosotros</option></select></div>""" if with_subject else ""
     nit = '<div class="field"><label for="nit">NIT (opcional)</label><input id="nit" name="nit" autocomplete="off"></div>' if kind == "cotizacion" else ""
+    if kind == "lote":
+        sub = """<div class="field"><label for="tipo">Quiero</label><select id="tipo" name="tipo"><option>Vender un lote</option><option>Comprar un lote</option></select></div>"""
+        nit = """<div class="field"><label for="estado_lote">Estado del material</label><select id="estado_lote" name="estado_lote"><option>Nuevo</option><option>Usado</option><option>Recuperado</option><option>Para reciclaje</option><option>No sé</option></select></div>"""
+        sub += """<div class="two"><div class="field"><label for="material">Material *</label><input id="material" name="material" required placeholder="Ej.: cable de cobre, transformadores"><span class="err" data-err-for="material" hidden>Describa el material.</span></div><div class="field"><label for="cantidad_lote">Cantidad o peso aproximado</label><input id="cantidad_lote" name="cantidad_lote" placeholder="Ej.: 500 kg, 20 unidades"></div></div>"""
     return f"""<div class="panel">
 <h2 style="font-size:1.35rem;text-transform:none;font-stretch:100%">{h(title)}</h2>
 <form class="form" data-kind="{kind}" data-to="{to}" novalidate style="margin-top:1.2rem">
@@ -180,7 +184,7 @@ def form_block(kind, to, title, with_subject=False):
     {nit or sub}
   </div>
   {sub if nit else ''}
-  <div class="field"><label for="mensaje">{'Comentarios, especificaciones o referencias adicionales' if kind == 'cotizacion' else 'Mensaje'}</label><textarea id="mensaje" name="mensaje" rows="4"></textarea></div>
+  <div class="field"><label for="mensaje">{'Comentarios, especificaciones o referencias adicionales' if kind == 'cotizacion' else ('Origen, ubicación y detalles (puede enviar fotos por WhatsApp)' if kind == 'lote' else 'Mensaje')}</label><textarea id="mensaje" name="mensaje" rows="4"></textarea></div>
   <label class="check"><input type="checkbox" id="habeas" required><span>Autorizo a CoenergiCo S.A.S. a tratar mis datos personales para atender esta solicitud, según su <a href="privacidad.html">política de tratamiento de datos</a> (Ley 1581 de 2012).</span></label>
   <span class="err" data-err-for="habeas" hidden>Para continuar, acepte la autorización de tratamiento de datos.</span>
   <div class="btn-row"><button class="btn btn-primary" type="submit">{'Preparar solicitud' if kind == 'cotizacion' else 'Preparar mensaje'}</button></div>
@@ -253,7 +257,7 @@ def inicio(r=""):
 <section class="block" style="padding-top:0">
   <div class="wrap grid-3">
     <a class="card" href="proyectos.html" style="text-decoration:none;color:inherit"><div class="cover">{img(r, 'industria', '', folder='bg')}</div><div class="body"><p class="eyebrow"><span class="lines"></span>Proyectos</p><h3>Experiencia en campo</h3><p class="muted">Suministros y proyectos para el sector energético e industrial.</p></div></a>
-    <a class="card" href="lotes.html" style="text-decoration:none;color:inherit"><div class="cover">{img(r, 'patio', '', folder='bg')}</div><div class="body"><p class="eyebrow"><span class="lines"></span>Lotes industriales</p><h3>Compraventa de lotes</h3><p class="muted">Lotes con información de uso de suelo, vías y disponibilidad de energía.</p></div></a>
+    <a class="card" href="lotes.html" style="text-decoration:none;color:inherit"><div class="cover">{img(r, 'patio', '', folder='bg')}</div><div class="body"><p class="eyebrow"><span class="lines"></span>Lotes de material</p><h3>Compramos y vendemos lotes</h3><p class="muted">Material eléctrico de remates, desmontes y excedentes de obra.</p></div></a>
     <a class="card" href="brochure.html" style="text-decoration:none;color:inherit"><div class="cover">{img(r, 'subestacion', '', folder='bg')}</div><div class="body"><p class="eyebrow"><span class="lines"></span>Brochure</p><h3>Portafolio 2026</h3><p class="muted">Consulte el portafolio en línea o descárguelo en PDF.</p></div></a>
   </div>
 </section>
@@ -383,7 +387,7 @@ def nosotros(r=""):
     <div class="section-head"><p class="eyebrow"><span class="lines"></span>Nuestra razón de ser</p><h2>Creados para servir con energía</h2></div>
     <div class="pmv">
       <div class="pmv-item"><h3>Propósito</h3><p>Llevar energía segura y confiable a la industria y las comunidades de Colombia, para que el progreso nunca se detenga.</p></div>
-      <div class="pmv-item"><h3>Misión</h3><p>Somos aliados técnicos de la industria y el sector eléctrico: ofrecemos productos especializados certificados, proyectos de ingeniería y soluciones inmobiliarias industriales con respuesta ágil, cumplimiento RETIE y un servicio cercano que convierte cada necesidad energética en una solución eficiente, segura y sostenible.</p></div>
+      <div class="pmv-item"><h3>Misión</h3><p>Somos aliados técnicos de la industria y el sector eléctrico: ofrecemos productos especializados certificados, proyectos de ingeniería y compraventa de lotes de material eléctrico con respuesta ágil, cumplimiento RETIE y un servicio cercano que convierte cada necesidad energética en una solución eficiente, segura y sostenible.</p></div>
       <div class="pmv-item"><h3>Visión</h3><p>En 2031 seremos la empresa referente en soluciones eléctricas e industriales de Colombia, reconocida por la innovación, la confiabilidad y el compromiso con la transición energética.</p></div>
     </div>
   </div>
@@ -445,25 +449,44 @@ def proyectos(r=""):
 {cta(r, '¿Tiene un proyecto en mente?', 'Cuéntenos el alcance y le preparamos una propuesta técnica y económica.')}"""
     return page("proyectos.html", "Proyectos", "Proyectos de suministro eléctrico y áreas clasificadas ejecutados por CoenergiCo.", body, "proyectos.html")
 
-# ---------------- Lotes (muestra) ----------------
+# ---------------- Lotes de material (muestra) ----------------
 def lotes(r=""):
-    est = {"Disponible": "badge-ok", "Reservado": "badge-warn", "Vendido": "badge-off"}
+    disp = {"Disponible": "badge-ok", "Reservado": "badge-warn", "Vendido": "badge-off"}
+    slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().translate(str.maketrans("áéíóúñ", "aeioun"))).strip("-")
+    estados = ["Nuevo", "Usado", "Recuperado", "Para reciclaje"]
+    origenes = sorted({l["origen"] for l in LOTES})
+    chips = '<button class="chip-l" type="button" data-val="todas" aria-pressed="true">Todos</button>' + "".join(
+        f'<button class="chip-l" type="button" data-val="{slug(v)}" aria-pressed="false">{h(v)}</button>' for v in estados + origenes)
     cards = ""
     for l in LOTES:
-        area = f"{l['area_m2']:,}".replace(",", ".") + " m²"
-        cards += f"""<article class="card" data-estado="{h(l['estado'])}"><div class="cover">{img(r, l['imagen'], '', folder='bg')}<span class="badge badge-sample">Muestra</span><span class="badge {est.get(l['estado'], 'badge-off')}">{h(l['estado'])}</span></div>
-<div class="body"><h3>{h(l['titulo'])}</h3>
-<dl class="kv"><dt>Ubicación</dt><dd>{h(l['municipio'])}</dd><dt>Área</dt><dd>{area}</dd><dt>Uso de suelo</dt><dd>{h(l['uso'])}</dd><dt>Energía</dt><dd>{h(l['energia'])}</dd><dt>Vías</dt><dd>{h(l['vias'])}</dd><dt>Precio</dt><dd>{h(l['precio'])}</dd></dl>
-<div class="btn-row" style="margin-top:.4rem"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/{E['whatsapp']}?text={html.escape('Hola, quiero agendar una visita al ' + l['titulo'])}">Agendar visita</a></div></div></article>"""
-    body = dark_hero(r, "patio", "Lotes industriales", "Compraventa de lotes industriales",
-                     "Lotes con la información que importa para una operación industrial: área, uso de suelo, vías de acceso y disponibilidad de energía.",
-                     [("index.html", "Inicio"), ("", "Lotes industriales")]) + f"""
+        cards += f"""<article class="card lote" data-f="{slug(l['estado'])} {slug(l['origen'])}"><div class="cover cover-white">{img(r, l['imagen'], l['titulo'])}<span class="badge badge-sample">Muestra</span><span class="badge {disp.get(l['disponibilidad'], 'badge-off')}">{h(l['disponibilidad'])}</span></div>
+<div class="body"><p class="eyebrow">{h(l['material'])}</p><h3>{h(l['titulo'])}</h3><p class="muted" style="font-size:.9rem">{h(l['detalle'])}</p>
+<dl class="kv"><dt>Cantidad</dt><dd>{h(l['cantidad'])}</dd><dt>Estado</dt><dd>{h(l['estado'])}</dd><dt>Origen</dt><dd>{h(l['origen'])}</dd><dt>Ubicación</dt><dd>{h(l['ubicacion'])}</dd><dt>Precio</dt><dd>{h(l['precio'])}</dd></dl>
+<div class="btn-row" style="margin-top:.4rem"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/{E['whatsapp']}?text={html.escape('Hola, me interesa el lote: ' + l['titulo'])}">Me interesa</a></div></div></article>"""
+    body = dark_hero(r, "patio", "Compraventa de lotes", "Lotes de material eléctrico",
+                     "Compramos y vendemos lotes de material eléctrico e industrial que provienen de remates, desmontes, excedentes de obra y liquidaciones de inventario.",
+                     [("index.html", "Inicio"), ("", "Lotes")]) + f"""
 <section class="block"><div class="wrap">
 {sample_banner('los lotes que se ven aquí')}
+<div class="toolbar"><label for="qlote" style="position:absolute;left:-999px">Buscar lote</label><input class="search" id="qlote" type="search" placeholder="Buscar: cobre, transformador, bandeja…"><div class="seg seg-l">{chips}</div></div>
+<p class="result-info" id="lote-info" aria-live="polite"></p>
 <div class="grid-3">{cards}</div>
-<div class="lock"><span class="lines" style="color:var(--accent)"></span><div><h3>¿Quiere vender su lote industrial?</h3><p class="muted">Lo evaluamos y lo publicamos con ficha técnica, fotos y análisis de disponibilidad de energía.</p></div><a class="btn btn-ghost" href="contacto.html">Contáctenos</a></div>
+</div></section>
+<section class="block" id="vender" style="padding-top:0"><div class="wrap quote-layout">
+  <div style="display:grid;gap:1.1rem;align-content:start">
+    <p class="eyebrow"><span class="lines"></span>Compramos y vendemos su lote</p>
+    <h2>¿Tiene material para vender o busca un lote?</h2>
+    <p class="lead">Evaluamos lotes de material eléctrico nuevo, usado o recuperado: cables, transformadores, luminarias, tableros, herrajes y chatarra eléctrica. Respondemos con una oferta o con las opciones disponibles.</p>
+    <ul class="cert-list steps">
+      <li><span class="badge badge-ok">1</span><span>Envíenos la descripción, la cantidad y fotos del material.</span></li>
+      <li><span class="badge badge-ok">2</span><span>Lo revisamos y, si hace falta, visitamos el sitio.</span></li>
+      <li><span class="badge badge-ok">3</span><span>Acordamos el precio, el retiro y la documentación.</span></li>
+    </ul>
+  </div>
+  {form_block('lote', E['correo_ventas'], 'Cuéntenos de su lote')}
 </div></section>"""
-    return page("lotes.html", "Lotes industriales", "Compraventa de lotes industriales con información de uso de suelo, vías y disponibilidad de energía.", body, "lotes.html")
+    return page("lotes.html", "Compraventa de lotes de material eléctrico", "Compra y venta de lotes de material eléctrico e industrial de remates, desmontes y excedentes de obra: cables, transformadores, luminarias y más.", body, "lotes.html")
+
 
 # ---------------- Brochure ----------------
 def brochure(r=""):
