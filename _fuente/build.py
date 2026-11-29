@@ -149,7 +149,7 @@ def dark_hero(r, bg, eyebrow, title, lead, crumbs=None, extra=""):
 </section>"""
 
 
-def cta(r, title="¿Necesita una referencia que no ve en el catálogo?", text="Comercializamos más de 500 productos de más de 20 marcas, y fabricamos bandejas y soportería a la medida de su proyecto."):
+def cta(r, title="¿Necesita una referencia que no ve en el catálogo?", text="Comercializamos más de 1500 productos de más de 20 marcas, y fabricamos bandejas y soportería a la medida de su proyecto."):
     return f"""<section class="band-dark cta">
   <div class="photo-bg">{img(r, 'cierre', '', folder='bg')}</div>
   <div class="wrap">
@@ -267,7 +267,7 @@ def inicio(r=""):
 </section>
 {cta(r)}"""
     return page("index.html", "CoenergiCo S.A.S. | Productos para redes eléctricas y áreas clasificadas",
-                "Proveedor en Bogotá de luminarias a prueba de explosión, productos Appleton, reconectadores, aisladores, transformadores y bandejas portacables. Más de 500 productos y 20 marcas.",
+                "Proveedor en Bogotá de luminarias a prueba de explosión, productos Appleton, reconectadores, aisladores, transformadores y bandejas portacables. Más de 1500 productos y 20 marcas.",
                 body, "index.html")
 
 # ---------------- Productos ----------------
@@ -375,7 +375,7 @@ def nosotros(r=""):
       <p class="eyebrow"><span class="lines"></span>Quiénes somos</p>
       <h2>Respaldo técnico para la infraestructura energética</h2>
       <p class="lead">CoenergiCo S.A.S. es una empresa con sede en Bogotá que suministra productos para redes eléctricas, transformación y áreas clasificadas, incluidas soluciones fabricadas a la medida de cada necesidad.</p>
-      <p class="muted">Acompañamos a contratistas, operadores de red e industrias en la selección de equipos certificados, con más de 500 productos y más de 20 marcas aliadas.</p>
+      <p class="muted">Acompañamos a contratistas, operadores de red e industrias en la selección de equipos certificados, con más de 1500 productos y más de 20 marcas aliadas.</p>
     </div>
     {img(r, 'torres', 'Torres de transmisión', folder='bg')}
   </div>
@@ -432,7 +432,7 @@ def nosotros(r=""):
   </div>
 </section>
 {cta(r, '¿Hablamos de su proyecto?', 'Escríbanos a proyectos@coenergico.com o por WhatsApp y un asesor técnico le responde.')}"""
-    return page("nosotros.html", "Nosotros", "CoenergiCo S.A.S., empresa de Bogotá especialista en redes eléctricas y áreas clasificadas, con más de 500 productos y 20 marcas aliadas.", body, "nosotros.html")
+    return page("nosotros.html", "Nosotros", "CoenergiCo S.A.S., empresa de Bogotá especialista en redes eléctricas y áreas clasificadas, con más de 1500 productos y 20 marcas aliadas.", body, "nosotros.html")
 
 # ---------------- Proyectos (muestra) ----------------
 def proyectos(r=""):
@@ -599,7 +599,7 @@ def build(preview=False):
     urls = "".join(f"<url><loc>{E['dominio']}/{'' if k == 'index.html' else k}</loc><lastmod>{today}</lastmod></url>" for k in files if k != "404.html")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {E['dominio']}/sitemap.xml\n", encoding="utf-8")
-    llms = [f"# {E['nombre']}", "", f"> {E['subtitulo']}. Especialistas en redes eléctricas y áreas clasificadas en {E['ciudad']}. Más de 500 productos y más de 20 marcas aliadas.", "",
+    llms = [f"# {E['nombre']}", "", f"> {E['subtitulo']}. Especialistas en redes eléctricas y áreas clasificadas en {E['ciudad']}. Más de 1500 productos y más de 20 marcas aliadas.", "",
             f"Contacto: {E['correo_ventas']} · {E['correo_proyectos']} · {' · '.join(TEL)} · Instagram: {E['instagram']}", "", "## Categorías"]
     for c in CATS:
         llms.append(f"- {c['nombre']}: {c['corto']}")
