@@ -1,0 +1,9 @@
+[
+ {"id":"areas-clasificadas","nombre":"Áreas clasificadas","corto":"Equipos a prueba de explosión certificados para entornos de alto riesgo: luminarias, tomas, cajas y conduletas.","fondo":"refineria"},
+ {"id":"transmision","nombre":"Transmisión eléctrica","corto":"Cable ecológico, aisladores, reconectadores y herrajes que sostienen la continuidad de la red.","fondo":"lineas"},
+ {"id":"transformacion","nombre":"Transformación","corto":"Transformadores secos y de distribución para cambiar el nivel de tensión con seguridad.","fondo":"transformadores"},
+ {"id":"bandejas-tuberia","nombre":"Bandejas y tubería","corto":"Bandejas portacables y tubería EMT e IMC para conducir y proteger el cableado. Fabricación a medida.","fondo":"tuberia"},
+ {"id":"iluminacion","nombre":"Iluminación","corto":"Luminarias LED industriales y de emergencia para plantas, patios y zonas exigentes.","fondo":"planta"},
+ {"id":"distribucion","nombre":"Distribución eléctrica","corto":"Materiales para redes de distribución. Cotizamos según las especificaciones de su proyecto.","fondo":"patio","vacia":true},
+ {"id":"electrificacion-control","nombre":"Electrificación y control","corto":"Tableros, protección y control. Cotizamos según las especificaciones de su proyecto.","fondo":"tablero","vacia":true}
+]

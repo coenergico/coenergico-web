@@ -1,0 +1,38 @@
+[
+ {
+  "id": "lote-ejemplo-a",
+  "titulo": "Lote industrial de ejemplo A",
+  "municipio": "Por definir (Sabana de Bogotá)",
+  "area_m2": 5000,
+  "uso": "Industrial",
+  "estado": "Disponible",
+  "precio": "A consultar",
+  "energia": "Red de media tensión a 200 m",
+  "vias": "Acceso por vía pavimentada",
+  "imagen": "industria"
+ },
+ {
+  "id": "lote-ejemplo-b",
+  "titulo": "Lote industrial de ejemplo B",
+  "municipio": "Por definir",
+  "area_m2": 12000,
+  "uso": "Industrial / logístico",
+  "estado": "Reservado",
+  "precio": "A consultar",
+  "energia": "Subestación cercana (capacidad por confirmar)",
+  "vias": "Cerca de vía nacional",
+  "imagen": "patio"
+ },
+ {
+  "id": "lote-ejemplo-c",
+  "titulo": "Lote industrial de ejemplo C",
+  "municipio": "Por definir",
+  "area_m2": 2500,
+  "uso": "Bodega / industria liviana",
+  "estado": "Disponible",
+  "precio": "A consultar",
+  "energia": "Acometida existente",
+  "vias": "Zona franca o parque industrial",
+  "imagen": "planta"
+ }
+]

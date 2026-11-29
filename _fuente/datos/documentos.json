@@ -1,0 +1,66 @@
+[
+ {
+  "titulo": "Portafolio de productos 2026",
+  "categoria": "Comercial",
+  "formato": "PDF · 1,9 MB",
+  "archivo": "docs/Portafolio-CoenergiCo-2026.pdf",
+  "estado": "Publicado",
+  "acceso": "Público"
+ },
+ {
+  "titulo": "Política de tratamiento de datos personales",
+  "categoria": "Legal",
+  "formato": "Página web",
+  "archivo": "privacidad.html",
+  "estado": "Borrador",
+  "acceso": "Público"
+ },
+ {
+  "titulo": "Certificado de existencia y representación legal",
+  "categoria": "Legal",
+  "formato": "PDF",
+  "archivo": "",
+  "estado": "Pendiente",
+  "acceso": "Clientes"
+ },
+ {
+  "titulo": "RUT",
+  "categoria": "Legal",
+  "formato": "PDF",
+  "archivo": "",
+  "estado": "Pendiente",
+  "acceso": "Clientes"
+ },
+ {
+  "titulo": "Certificados de conformidad RETIE por producto",
+  "categoria": "Técnica",
+  "formato": "PDF",
+  "archivo": "",
+  "estado": "Pendiente",
+  "acceso": "Público"
+ },
+ {
+  "titulo": "Fichas técnicas de luminarias a prueba de explosión",
+  "categoria": "Técnica",
+  "formato": "PDF",
+  "archivo": "",
+  "estado": "Pendiente",
+  "acceso": "Público"
+ },
+ {
+  "titulo": "Certificaciones de experiencia",
+  "categoria": "Comercial",
+  "formato": "PDF",
+  "archivo": "",
+  "estado": "Pendiente",
+  "acceso": "Clientes"
+ },
+ {
+  "titulo": "Política de calidad, SST y ambiental",
+  "categoria": "Calidad",
+  "formato": "PDF",
+  "archivo": "",
+  "estado": "Pendiente",
+  "acceso": "Público"
+ }
+]

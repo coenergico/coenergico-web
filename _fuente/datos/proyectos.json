@@ -1,0 +1,62 @@
+[
+ {
+  "id": "ejemplo-1",
+  "titulo": "Iluminación a prueba de explosión en planta de proceso",
+  "cliente": "Cliente de ejemplo",
+  "sector": "Oil & Gas",
+  "ubicacion": "Por definir",
+  "anio": "2025",
+  "imagen": "refineria",
+  "resumen": "Suministro de luminarias LED Beacon-M y High Bay con certificación para área clasificada.",
+  "cifras": [
+   [
+    "120",
+    "luminarias"
+   ],
+   [
+    "Clase I Div. 1",
+    "clasificación"
+   ]
+  ]
+ },
+ {
+  "id": "ejemplo-2",
+  "titulo": "Suministro de herrajes y aisladores para red de 34,5 kV",
+  "cliente": "Cliente de ejemplo",
+  "sector": "Distribución eléctrica",
+  "ubicacion": "Por definir",
+  "anio": "2025",
+  "imagen": "lineas",
+  "resumen": "Aisladores poliméricos, espaciadores y retenciones preformadas para red compacta.",
+  "cifras": [
+   [
+    "12 km",
+    "de red"
+   ],
+   [
+    "34,5 kV",
+    "tensión"
+   ]
+  ]
+ },
+ {
+  "id": "ejemplo-3",
+  "titulo": "Bandejas portacables para centro de datos",
+  "cliente": "Cliente de ejemplo",
+  "sector": "Tecnología",
+  "ubicacion": "Por definir",
+  "anio": "2026",
+  "imagen": "datacenter",
+  "resumen": "Bandeja perforada ventilada fabricada a medida para sala de servidores.",
+  "cifras": [
+   [
+    "800 m",
+    "de bandeja"
+   ],
+   [
+    "A medida",
+    "fabricación"
+   ]
+  ]
+ }
+]

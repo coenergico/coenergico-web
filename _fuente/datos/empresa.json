@@ -1,0 +1,31 @@
+{
+  "nombre": "CoenergiCo S.A.S.",
+  "lema": "Nacimos para servir con energía",
+  "subtitulo": "Respaldo técnico para la infraestructura energética",
+  "ciudad": "Bogotá, Colombia",
+  "telefonos": [
+    "322 805 5583",
+    "312 650 5556"
+  ],
+  "whatsapp": "573228055583",
+  "correo_ventas": "ventas@coenergico.com",
+  "correo_proyectos": "proyectos@coenergico.com",
+  "dominio": "https://www.coenergico.com",
+  "nit": "901.751.488-0",
+  "direccion": "Calle 14 # 13-22, Bogotá",
+  "cifras": [
+    [
+      "500+",
+      "productos en portafolio"
+    ],
+    [
+      "20+",
+      "marcas aliadas"
+    ],
+    [
+      "6+",
+      "años en el mercado"
+    ]
+  ],
+  "zona": "Sector eléctrico e industrial, centro de Bogotá"
+}
