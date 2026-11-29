@@ -215,7 +215,7 @@ def inicio(r=""):
   <div class="photo-bg">{img(r, 'hero', '', folder='bg', lazy=False)}</div>
   <div class="wrap">
     <p class="eyebrow rise"><span class="lines"></span>Redes eléctricas y áreas clasificadas</p>
-    <h1 class="rise d2" style="margin-top:1rem">Nacimos para servir con <em>energía</em></h1>
+    <h1 class="rise d2" style="margin-top:1rem">Creados para servir con <em>energía</em></h1>
     <p class="lead rise d3">Suministramos equipos certificados a prueba de explosión, materiales para transmisión y transformación, y bandejas portacables fabricadas a la medida de su proyecto.</p>
     <div class="btn-row"><a class="btn btn-primary" href="productos.html">Ver catálogo</a><a class="btn btn-ghost" href="cotizacion.html">Solicitar cotización</a></div>
     <div class="stats">{stats}</div>
