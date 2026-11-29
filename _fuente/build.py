@@ -28,12 +28,15 @@ NAV = [("index.html", "Inicio"), ("nosotros.html", "Nosotros"), ("productos.html
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
+IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:.35rem"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+
 ORG_LD = {
     "@context": "https://schema.org", "@type": "Organization", "name": E["nombre"], "url": E["dominio"],
     "logo": E["dominio"] + "/assets/img/logo-marca.png", "slogan": E["lema"], "taxID": E["nit"],
     "email": E["correo_ventas"], "telephone": "+57 " + TEL[0],
     "address": {"@type": "PostalAddress", "streetAddress": "Calle 14 # 13-22", "addressLocality": "Bogotá", "addressRegion": "Bogotá D.C.", "addressCountry": "CO"},
     "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": E["correo_ventas"], "telephone": "+57 " + TEL[0], "areaServed": "CO", "availableLanguage": "es"}],
+    "sameAs": [E["instagram"]],
 }
 
 
@@ -90,7 +93,8 @@ def page(path, title, desc, body, active="", ld=None, preview=False):
         <li>{h(E['direccion'])}<br><span style="font-size:.82rem">{h(E['zona'])}</span></li>
         {''.join(f'<li><a href="tel:+57{t.replace(" ", "")}">{t}</a></li>' for t in TEL)}
         <li><a href="mailto:{E['correo_ventas']}">{E['correo_ventas']}</a></li>
-        <li><a href="mailto:{E['correo_proyectos']}">{E['correo_proyectos']}</a></li></ul></div>
+        <li><a href="mailto:{E['correo_proyectos']}">{E['correo_proyectos']}</a></li>
+        <li><a href="{E['instagram']}" target="_blank" rel="noopener" aria-label="Instagram de CoenergiCo">{IG_SVG}@{E['instagram_usuario']}</a></li></ul></div>
     </div>
     <div class="legal"><span>© {year} {h(E['nombre'])} · NIT {h(E['nit'])}. Todos los derechos reservados.</span><span>Las marcas mencionadas pertenecen a sus respectivos dueños.</span></div>
   </div>
@@ -548,8 +552,9 @@ def contacto(r=""):
       <div><dt>Teléfonos y WhatsApp</dt><dd>{' · '.join(TEL)}</dd></div>
       <div><dt>Ventas</dt><dd>{E['correo_ventas']}</dd></div>
       <div><dt>Proyectos</dt><dd>{E['correo_proyectos']}</dd></div>
+      <div><dt>Instagram</dt><dd><a href="{E['instagram']}" target="_blank" rel="noopener">@{E['instagram_usuario']}</a></dd></div>
     </dl>
-    <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/{E['whatsapp']}">Abrir WhatsApp</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+14+%2313-22+Bogot%C3%A1+Colombia">Ver en el mapa</a></div>
+    <div class="btn-row" style="margin-top:1.5rem"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/{E['whatsapp']}">Abrir WhatsApp</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+14+%2313-22+Bogot%C3%A1+Colombia">Ver en el mapa</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="{E['instagram']}">{IG_SVG}Síganos en Instagram</a></div>
   </div>
 </div></section>"""
     return page("contacto.html", "Contacto", "Contacte a CoenergiCo en Bogotá: 322 805 5583, ventas@coenergico.com.", body, "contacto.html")
@@ -595,7 +600,7 @@ def build(preview=False):
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {E['dominio']}/sitemap.xml\n", encoding="utf-8")
     llms = [f"# {E['nombre']}", "", f"> {E['subtitulo']}. Especialistas en redes eléctricas y áreas clasificadas en {E['ciudad']}. Más de 500 productos y más de 20 marcas aliadas.", "",
-            f"Contacto: {E['correo_ventas']} · {E['correo_proyectos']} · {' · '.join(TEL)}", "", "## Categorías"]
+            f"Contacto: {E['correo_ventas']} · {E['correo_proyectos']} · {' · '.join(TEL)} · Instagram: {E['instagram']}", "", "## Categorías"]
     for c in CATS:
         llms.append(f"- {c['nombre']}: {c['corto']}")
     llms += ["", "## Productos"] + [f"- [{p['nombre']}]({E['dominio']}/productos/{p['id']}.html): {p['corto']}" for p in PROD]
