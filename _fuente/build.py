@@ -64,7 +64,7 @@ def page(path, title, desc, body, active="", ld=None, preview=False):
     shell = f"""<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{r}index.html" aria-label="CoenergiCo, inicio"><img src="{r}assets/img/logo-marca-sm.png" alt="CoenergiCo S.A.S." width="158" height="46"></a>
+    <a class="brand" href="{r}index.html" aria-label="CoenergiCo, inicio"><svg class="logo-anim" data-logo="{r}assets/img/logo-marca-sm.png" viewBox="0 0 628 182" width="158" height="46" role="img" aria-label="CoenergiCo S.A.S."><image href="{r}assets/img/logo-marca-sm.png" width="628" height="182"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav class="nav" id="nav" aria-label="Principal">{nav}
       <a class="cart-link" href="{r}cotizacion.html"{' aria-current="page"' if active == 'cotizacion.html' else ''}>Cotización <span class="cart-count" data-n="0">0</span></a>
@@ -97,7 +97,8 @@ def page(path, title, desc, body, active="", ld=None, preview=False):
 </footer>
 <a class="wa" href="https://wa.me/{E['whatsapp']}?text={html.escape('Hola CoenergiCo, quiero información sobre')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_SVG}</a>
 <script>window.COE={{root:"{r}",whatsapp:"{E['whatsapp']}",ventas:"{E['correo_ventas']}",proyectos:"{E['correo_proyectos']}"}};</script>
-<script src="{r}assets/js/app.js" defer></script>"""
+<script src="{r}assets/js/app.js" defer></script>
+<script src="{r}assets/js/logo-anim.js" defer></script>"""
     if preview:
         doc = head + "\n" + shell
     else:
@@ -214,7 +215,8 @@ def inicio(r=""):
     body = f"""<section class="band-dark hero">
   <div class="photo-bg">{img(r, 'hero', '', folder='bg', lazy=False)}</div>
   <div class="wrap">
-    <p class="eyebrow rise"><span class="lines"></span>Redes eléctricas y áreas clasificadas</p>
+    <svg class="logo-anim hero-logo rise" data-logo="assets/img/logo-marca.png" viewBox="0 0 628 182" role="img" aria-label="CoenergiCo S.A.S."><image href="assets/img/logo-marca.png" width="628" height="182"/></svg>
+    <p class="eyebrow rise" style="margin-top:2rem"><span class="lines"></span>Redes eléctricas y áreas clasificadas</p>
     <h1 class="rise d2" style="margin-top:1rem">Creados para servir con <em>energía</em></h1>
     <p class="lead rise d3">Suministramos equipos certificados a prueba de explosión, materiales para transmisión y transformación, y bandejas portacables fabricadas a la medida de su proyecto.</p>
     <div class="btn-row"><a class="btn btn-primary" href="productos.html">Ver catálogo</a><a class="btn btn-ghost" href="cotizacion.html">Solicitar cotización</a></div>
